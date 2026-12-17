@@ -11,7 +11,7 @@ docker compose up -d --build
 
 Buka http://localhost:8080.
 
-## Struktur proyek
+## Struktur proyek todo-app
 
 | Berkas | Fungsi |
 |---|---|
