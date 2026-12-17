@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Todo App</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="min-h-screen bg-slate-100 text-slate-800">
+  <main class="mx-auto max-w-xl px-4 py-10">
+    <h1 class="mb-6 text-3xl font-bold">Todo App</h1>
+
+    <form action="/add" method="post" class="mb-6 flex gap-2">
+      <input name="title" required maxlength="255" placeholder="Tambah todo baru..."
+             class="flex-1 rounded-lg border border-slate-300 bg-white px-3 py-2 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+      <button class="rounded-lg bg-indigo-600 px-4 py-2 font-medium text-white hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-500">Tambah</button>
+    </form>
+
+    {{if not .}}
+    <p class="rounded-lg bg-white p-4 text-center text-slate-500">Belum ada todo.</p>
+    {{end}}
+
+    <ul class="space-y-2">
+      {{range .}}
+      <li class="flex items-center gap-2 rounded-lg bg-white p-3 shadow-sm">
+        <form action="/toggle" method="post">
+          <input type="hidden" name="id" value="{{.ID}}">
+          <button title="Selesai / belum" aria-label="Toggle selesai"
+                  class="flex h-6 w-6 items-center justify-center rounded-full border-2 {{if .Done}}border-green-600 bg-green-600 text-white{{else}}border-slate-400{{end}} focus:outline-none focus:ring-2 focus:ring-indigo-500">
+            {{if .Done}}✓{{end}}
+          </button>
+        </form>
+
+        <form action="/edit" method="post" class="flex flex-1 gap-2">
+          <input type="hidden" name="id" value="{{.ID}}">
+          <input name="title" value="{{.Title}}" required maxlength="255" aria-label="Judul todo"
+                 class="flex-1 rounded border border-transparent bg-transparent px-2 py-1 hover:border-slate-300 focus:border-indigo-500 focus:outline-none {{if .Done}}text-slate-400 line-through{{end}}">
+          <button class="rounded px-2 text-sm text-indigo-700 hover:bg-indigo-50">Simpan</button>
+        </form>
+
+        <form action="/delete" method="post">
+          <input type="hidden" name="id" value="{{.ID}}">
+          <button class="rounded px-2 text-sm text-red-700 hover:bg-red-50">Hapus</button>
+        </form>
+      </li>
+      {{end}}
+    </ul>
+  </main>
+</body>
+</html>
